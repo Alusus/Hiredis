@@ -1,12 +1,12 @@
 import "Srl/Console";
 import "Srl/System";
 import "Apm";
-Apm.importPackage("Alusus/Hiredis@0.1");
+Apm.importPackage("Alusus/Hiredis@1.0");
 
 func main {
     use Srl;
 
-    def c: ptr[Hiredis.Context] = 0;
+    var c: ptr[Hiredis.Context] = 0;
     def reply: ptr[Hiredis.Reply];
 
     c = Hiredis.connect("0.0.0.0", 6379);

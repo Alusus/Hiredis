@@ -12,14 +12,14 @@
 
 ```
 اشمل "مـحا"؛
-مـحا.اشمل_حزمة("Alusus/Hiredis@0.1"، "هـايردس.أسس")
+مـحا.اشمل_حزمة("Alusus/Hiredis@1.0"، "هـايردس.أسس")
 ```
 
 <div dir=ltr>
 
 ```
 import "Apm";
-Apm.importPackage("Alusus/Hiredis@0.1", "Hiredis.alusus");
+Apm.importPackage("Alusus/Hiredis@1.0", "Hiredis.alusus");
 ```
 
 </div>
@@ -30,13 +30,13 @@ Apm.importPackage("Alusus/Hiredis@0.1", "Hiredis.alusus");
 اشمل "مـتم/طـرفية"؛
 اشمل "مـتم/نـظام"؛
 اشمل "مـحا"؛
-مـحا.اشمل_حزمة("Alusus/Hiredis@0.1"، "هـايردس.أسس")
+مـحا.اشمل_حزمة("Alusus/Hiredis@1.0"، "هـايردس.أسس")
 
 دالة ابدأ {
     استخدم مـتم؛
 
     // نعريف المتغيرات اللازمة للاتصال و التعامل مع المستودع
-    عرف سياق: مؤشر[هـايردس.سـياق] = 0؛
+    متغير سياق: مؤشر[هـايردس.سـياق] = 0؛
     عرف رد: مؤشر[هـايردس.الـرد]؛
 
     // اتصل بالمستودع على المنفذ المحدد
@@ -102,13 +102,13 @@ Apm.importPackage("Alusus/Hiredis@0.1", "Hiredis.alusus");
 import "Srl/Console";
 import "Srl/System";
 import "Apm";
-Apm.importPackage("Alusus/Hiredis@0.1", "Hiredis.alusus");
+Apm.importPackage("Alusus/Hiredis@1.0", "Hiredis.alusus");
 
 func main {
     use Srl;
 
     // The variables we need to connect and communicate with redis
-    def c: ptr[Hiredis.Context] = 0;
+    var c: ptr[Hiredis.Context] = 0;
     def reply: ptr[Hiredis.Reply];
 
     // connect to redis on the specified port
@@ -185,7 +185,7 @@ main();
 ```
 class Context {
     def err: int; 
-    def errStr: array[char, 128];
+    var errStr: array[Char, 128];
 }
 ```
 
@@ -218,7 +218,7 @@ def err: int;
 <div dir=ltr>
 
 ```
-def errStr: array[char, 128];
+var errStr: array[Char, 128];
 ```
 
 </div>
@@ -246,7 +246,7 @@ class Reply {
     def integer: int[64]; /* The integer when type is REDIS_REPLY_INTEGER */
 
     def strLen: int[64]; /* Length of string */
-    def str: ptr[char]; /* Used for REDIS_REPLY_ERROR, REDIS_REPLY_STRING
+    var str: ptr[Char]; /* Used for REDIS_REPLY_ERROR, REDIS_REPLY_STRING
                             REDIS_REPLY_VERB, REDIS_REPLY_DOUBLE (in additional to dval),
                             and REDIS_REPLY_BIGNUM. */
 
@@ -316,7 +316,7 @@ def strLen: int[64];
 <div dir=ltr>
 
 ```
-def str: ptr[char];
+var str: ptr[Char];
 ```
 
 </div>
@@ -359,14 +359,14 @@ def elements: ptr[ptr[Reply]];
 
 ```
 @تصدير[redisConnect]
-دالة اتصل(مضيف: مؤشر[محرف]، منفذ: صحيح): مؤشر[السياق]؛
+دالة اتصل(مضيف: مؤشر[مـحرف]، منفذ: صحيح): مؤشر[السياق]؛
 ```
 
 <div dir=ltr>
 
 ```
 @expname[redisConnect]
-func connect(host: ptr[char], port: int): ptr[Context]
+func connect(host: ptr[Char], port: int): ptr[Context]
 ```
 
 </div>
@@ -380,14 +380,14 @@ func connect(host: ptr[char], port: int): ptr[Context]
 
 ```
 @تصدير[redisCommand]
-دالة أمر(سياق: مؤشر[السياق]، الصيغة: مؤشر[محرف]، ...أيما): مؤشر[الرد]؛
+دالة أمر(سياق: مؤشر[السياق]، الصيغة: مؤشر[مـحرف]، ...أيما): مؤشر[الرد]؛
 ```
 
 <div dir=ltr>
 
 ```
 @expname[redisCommand]
-func command(c: ptr[Context], format: ptr[char], ... any): ptr[Reply]
+func command(c: ptr[Context], format: ptr[Char], ... any): ptr[Reply]
 ```
 
 </div>

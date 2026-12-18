@@ -1,25 +1,25 @@
 اشمل "Hiredis"؛
 
-عرف هـايردس: لقب Hiredis؛
+ترجمة ar هـايردس: Hiredis؛
 @دمج وحدة هـايردس {
-    عرف سـياق: لقب Context؛
+    ترجمة ar سـياق: Context؛
     @دمج صنف سـياق {
-        عرف خطأ: لقب err؛
-        عرف نص_الخطأ: لقب errStr؛
+        ترجمة ar خطأ: err؛
+        ترجمة ar نص_الخطأ: errStr؛
     }
 
-    عرف الـرد: لقب Reply؛
+    ترجمة ar الـرد: Reply؛
     @دمج صنف الـرد {
-        عرف النوع: لقب tp؛
-        عرف عدد_صحيح: لقب integer؛
-        عرف طول_النص: لقب strLen؛
-        عرف نص: لقب str؛
-        عرف عدد_العناصر: لقب elementsCount؛
-        عرف عناصر: لقب elements؛
+        ترجمة ar النوع: tp؛
+        ترجمة ar عدد_صحيح: integer؛
+        ترجمة ar طول_النص: strLen؛
+        ترجمة ar نص: str؛
+        ترجمة ar عدد_العناصر: elementsCount؛
+        ترجمة ar عناصر: elements؛
     }
 
-    عرف اتصل: لقب connect؛
-    عرف أمر: لقب command؛
-    عرف حرر: لقب free؛
+    ترجمة ar اتصل: connect؛
+    ترجمة ar أمر: command؛
+    ترجمة ar حرر: free؛
 }
 

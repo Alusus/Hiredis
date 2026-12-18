@@ -8,7 +8,7 @@ Add the library to the project using the following statements:
 
 ```
 import "Apm";
-Apm.importPackage("Alusus/Hiredis@0.1", "Hiredis.alusus");
+Apm.importPackage("Alusus/Hiredis@1.0", "Hiredis.alusus");
 ```
 
 ## Example
@@ -17,13 +17,13 @@ Apm.importPackage("Alusus/Hiredis@0.1", "Hiredis.alusus");
 import "Srl/Console";
 import "Srl/System";
 import "Apm";
-Apm.importPackage("Alusus/Hiredis@0.1", "Hiredis.alusus");
+Apm.importPackage("Alusus/Hiredis@1.0", "Hiredis.alusus");
 
 func main {
     use Srl;
 
     // The variables we need to connect and communicate with redis
-    def c: ptr[Hiredis.Context] = 0;
+    var c: ptr[Hiredis.Context] = 0;
     def reply: ptr[Hiredis.Reply];
 
     // connect to redis on the specified port
@@ -89,7 +89,7 @@ main();
 ```
 class Context {
     def err: int; /* Error flags, 0 when there is no error */
-    def errStr: array[char, 128]; /* String representation of error when applicable */
+    var errStr: array[Char, 128]; /* String representation of error when applicable */
 }
 ```
 
@@ -106,7 +106,7 @@ Represents the error code, it has the value 0 when there is no error.
 #### errStr
 
 ```
-def errStr: array[char, 128];
+var errStr: array[Char, 128];
 ```
 
 Represents the error message if any.
@@ -119,7 +119,7 @@ class Reply {
     def integer: int[64]; /* The integer when type is REDIS_REPLY_INTEGER */
 
     def strLen: int[64]; /* Length of string */
-    def str: ptr[char]; /* Used for REDIS_REPLY_ERROR, REDIS_REPLY_STRING
+    var str: ptr[Char]; /* Used for REDIS_REPLY_ERROR, REDIS_REPLY_STRING
                             REDIS_REPLY_VERB, REDIS_REPLY_DOUBLE (in additional to dval),
                             and REDIS_REPLY_BIGNUM. */
 
@@ -157,7 +157,7 @@ Length of string.
 #### str
 
 ```
-def str: ptr[char];
+var str: ptr[Char];
 ```
 
 Holds the reply value if it is of textual type.
@@ -182,7 +182,7 @@ Holds the list of values if the reply has vector type.
 
 ```
 @expname[redisConnect]
-func connect(host: ptr[char], port: int): ptr[Context]
+func connect(host: ptr[Char], port: int): ptr[Context]
 ```
 
 Connect to redis. Returns a pointer to the context that we can use to manage this connection if it is succeed, or a pointer to null if the connection does not succeed.
@@ -194,7 +194,7 @@ Connect to redis. Returns a pointer to the context that we can use to manage thi
 
 ```
 @expname[redisCommand]
-func command(c: ptr[Context], format: ptr[char], ... any): ptr[Reply]
+func command(c: ptr[Context], format: ptr[Char], ... any): ptr[Reply]
 ```
 
 Execute a given command on redis, like setting or getting a value.
